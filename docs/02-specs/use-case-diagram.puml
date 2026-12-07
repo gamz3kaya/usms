@@ -1,0 +1,50 @@
+@startuml USMS_Use_Case
+left to right direction
+skinparam packageStyle rectangle
+
+actor Student
+actor Lecturer
+actor Administrator
+
+rectangle "University Student Management System" {
+  usecase "Log in / Log out" as UC1
+  usecase "View Grades" as UC2
+  usecase "View Timetable" as UC3
+  usecase "View Courses" as UC4
+  usecase "Enrol in Course" as UC5
+  usecase "View Announcements" as UC6
+  usecase "Manage Grades" as UC7
+  usecase "Record Attendance" as UC8
+  usecase "Post Announcement" as UC9
+  usecase "Manage Users" as UC10
+  usecase "Manage Courses" as UC11
+  usecase "Generate Reports" as UC12
+  usecase "Update Profile" as UC13
+  usecase "Validate Grade Scale" as UC14
+}
+
+Student --> UC1
+Student --> UC2
+Student --> UC3
+Student --> UC4
+Student --> UC5
+Student --> UC6
+Student --> UC13
+
+Lecturer --> UC1
+Lecturer --> UC4
+Lecturer --> UC7
+Lecturer --> UC8
+Lecturer --> UC9
+Lecturer --> UC13
+
+Administrator --> UC1
+Administrator --> UC10
+Administrator --> UC11
+Administrator --> UC12
+
+UC7 ..> UC14 : <<include>>
+UC2 ..> UC1 : <<include>>
+UC7 ..> UC1 : <<include>>
+UC10 ..> UC1 : <<include>>
+@enduml
