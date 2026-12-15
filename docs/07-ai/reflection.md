@@ -8,7 +8,7 @@
   announcements with different topics. AI helped me put them in a timeline and find the
   actual deliverables.
 - **Speed.** First drafts of standard artifacts (user story format, backlog table, SQL
-  schema) took minutes instead of hours, so I could spend my time on decisions.
+  schema) took minutes instead of hours.
 
 ## Where AI failed or needed correction
 
@@ -16,14 +16,15 @@
   diagram code stopped after the Student actor, and the database had no timetable table.
   An AI draft can look complete and still be wrong, so it must be checked against the
   user stories.
-- AI does not know my real situation (time, travel, skills). The capacity and the risk
-  ratings had to come from me.
+- AI does not know my real situation (time, travel, skills). I had to confirm
+  the calendar; the risk ratings are still an AI draft.
 
 ## Where human judgement was decisive
 
 - Choosing to work individually and documenting why.
-- Deciding the MVP scope and what to cut first (code before documentation).
-- Rating how much AI changed each agile concept (worksheet).
+- Deciding to build the optional Django demo.
+- Giving my overall opinion on how much AI changed the agile concepts ("a little").
+- Removing the Erasmus problem and persona that AI had added to the vision.
 
 ## Connection to the course
 

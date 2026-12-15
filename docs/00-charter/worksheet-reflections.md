@@ -1,5 +1,8 @@
 # Worksheet — Agile Concepts in the AI Era (concepts 01–04)
 
+> The conclusions were drafted with AI. My own input so far is the overall opinion that AI
+> changed these concepts "a little" (see the [AI usage log](../07-ai/ai-usage-log.md)).
+
 Rating: **1** did not change · **2** changed a little · **3** changed completely.
 
 ## Concept 01 — Project vs Product

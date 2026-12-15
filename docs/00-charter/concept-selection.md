@@ -17,7 +17,7 @@ Rule: a concept counts only if it leaves a trace in this repository.
 | — | Product Backlog and prioritisation (MoSCoW) | W03 | [product-backlog.md](../03-plan/product-backlog.md) | Done |
 | — | User Stories and acceptance criteria | W05, W09 | [user-stories.md](../02-specs/user-stories.md) | Done |
 | — | Definition of Done | W05 | [sprint-planning.md](../03-plan/sprint-planning.md#definition-of-done) | Done |
-| — | Story Points and Planning Poker (solo estimation) | W05 | [product-backlog.md](../03-plan/product-backlog.md) | Done |
+| — | Story Points (relative estimation) | W05 | [product-backlog.md](../03-plan/product-backlog.md) | Done |
 | — | Roles in agile teams (PO, SM, Developers) | W04 | [roles.md](../04-team/roles.md) | Done |
 | — | Continuous improvement / retrospectives | W06 | [weekly reports](../06-delivery/weekly/), [08-retrospective](../08-retrospective/README.md) | In use |
 | — | Scaling agility (when one team is not enough) | W07 | [roles.md](../04-team/roles.md#scaling-note) — how USMS would scale to 20 people | Done |

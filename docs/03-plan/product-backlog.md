@@ -2,9 +2,8 @@
 
 Owner: Product Owner (Gamze Kaya). Ordered by value and risk: the top items go first.
 Priority uses **MoSCoW** (Must / Should / Could / Won't). Estimates are **story points**
-(Fibonacci). Because this is a solo project, "Planning Poker" was done as a
-*two-round estimate*: first an independent estimate, then a comparison with the
-reference item PB02 (= 3 SP) and a correction where the two differed.
+(Fibonacci), sized relative to PB02 (= 3 SP). They are first estimates drafted with AI and
+will be corrected with the real velocity after Sprint 1.
 
 **Product Goal:** *Students and lecturers can do the core academic tasks — log in, see and
 enter grades, see the timetable — in one web application.*
@@ -29,7 +28,7 @@ enter grades, see the timetable — in one web application.*
 | 16 | PB16 | Profile editing | Code | US11 | Could | 2 | Later |
 | — | — | Mobile app, online exams, USOS integration | — | — | Won't (this semester) | — | Roadmap |
 
-**Total planned for the semester (S0–S3):** 54 SP. **Later / roadmap:** 15 SP.
+**Total planned for the semester (S0–S3):** 51 SP. **Later / roadmap:** 15 SP.
 
 Code items (PB05–PB12) are the optional "working project" bonus. If time runs out, they are
 the first to move to "Later" — the documentation items are never cut.
