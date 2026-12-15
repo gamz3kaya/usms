@@ -7,6 +7,7 @@ Every new idea or requirement change starts here (spec-first loop):
 | ID | Title | Stage |
 |---|---|---|
 | [CP-001](CP-001-mvp-scope.md) | Initial specification and MVP scope | Archived |
+| [CP-002](CP-002-login-and-admin.md) | Login, roles and administration | Verify |
 
 ## Template
 

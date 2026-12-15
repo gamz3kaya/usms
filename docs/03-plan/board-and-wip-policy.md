@@ -30,3 +30,11 @@ This keeps the flow visible and makes the weekly report honest.
 | Backlog | Ready | In progress | Review | Done |
 |---|---|---|---|---|
 | PB11–PB16 | PB04, PB05, PB06 | — | PB01, PB02, PB03 | — |
+
+## Board snapshot - 2026-12-15
+
+| Backlog | Ready | In progress | Review | Done |
+|---|---|---|---|---|
+| PB11-PB16 | PB07-PB10 | - | PB01-PB06 | - |
+
+Review is over its WIP limit of 2, because all six items wait for the lecturer's feedback.

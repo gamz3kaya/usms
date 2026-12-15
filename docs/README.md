@@ -37,6 +37,7 @@ Every artifact of the project, and the concept it documents.
 | 05-engineering | [architecture.md](05-engineering/architecture.md) | Three-tier architecture, Git workflow, CI |
 | 05-engineering | [database-design.md](05-engineering/database-design.md), [database-schema.sql](05-engineering/database-schema.sql) | ER model, MySQL schema |
 | 05-engineering | [test-plan.md](05-engineering/test-plan.md) | Test levels, test cases, traceability |
+| app | [../app/](../app/) | Working prototype, automated tests |
 | 06-delivery | [weekly/](06-delivery/weekly/) | Weekly reports, 04 PDCA |
 | 07-ai | [ai-usage-log.md](07-ai/ai-usage-log.md), [reflection.md](07-ai/reflection.md) | GenAI in the workflow |
 | 08-retrospective | [README.md](08-retrospective/README.md) | Final retrospective, self-assessment |

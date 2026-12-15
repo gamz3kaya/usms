@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Access denied - USMS{% endblock %}
+{% block content %}
+<h1>Access denied</h1>
+<p>Your role cannot open this page.</p>
+<p><a href="{% url 'home' %}">Back to my start page</a></p>
+{% endblock %}

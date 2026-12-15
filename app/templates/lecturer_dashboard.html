@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Courses I teach - USMS{% endblock %}
+{% block content %}
+<h1>Courses I teach</h1>
+{% if courses %}
+<table>
+  <thead><tr><th>Course</th><th>Students</th><th>ECTS</th></tr></thead>
+  <tbody>
+  {% for course in courses %}
+    <tr><td>{{ course.name }}</td><td>{{ course.student_count }}</td><td>{{ course.ects }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No courses are assigned to you yet.</p>
+{% endif %}
+{% endblock %}

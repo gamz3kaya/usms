@@ -58,8 +58,8 @@ flowchart TB
 
 ## Engineering practices (technical excellence)
 
-- **Git workflow:** `main` is always working; each backlog item gets a `feature/PBxx-name`
-  branch and is merged through a pull request after its acceptance criteria pass.
-- **CI (planned with the prototype):** a GitHub Actions workflow runs `python manage.py test`
-  on every push.
+- **Git workflow:** `main` is always working; the project is individual, so work is committed
+  directly to `main` after the tests pass. A team would use `feature/PBxx-name` branches and
+  pull requests.
+- **CI:** a GitHub Actions workflow (`.github/workflows/tests.yml`) runs the tests on every push.
 - **Code standard:** PEP 8.
