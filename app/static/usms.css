@@ -26,5 +26,6 @@ select { padding: 8px; font: inherit; border: 1px solid #8b97a3; border-radius: 
 td label { margin: 0; font-weight: 400; }
 nav { display: flex; gap: 24px; padding: 12px 24px; background: #fff;
   border-bottom: 1px solid var(--line); }
+.week { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .notice { padding: 12px 16px; background: #e3f3e8; color: #1d5a33; border-radius: 6px; }
 :focus-visible { outline: 3px solid #f2b134; outline-offset: 2px; }

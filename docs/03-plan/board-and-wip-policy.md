@@ -43,4 +43,4 @@ Review is over its WIP limit of 2, because all six items wait for the lecturer's
 
 | Backlog | Ready | In progress | Review | Done |
 |---|---|---|---|---|
-| PB11-PB16 | PB09, PB10 | - | PB01-PB08 | - |
+| PB14-PB16 | PB11-PB13 | - | PB01-PB10 | - |

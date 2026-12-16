@@ -1,14 +1,16 @@
+from datetime import date, time, timedelta
 from decimal import Decimal
 
 from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from accounts.models import User
 from accounts.tests import BaseTestCase
 
-from .models import Course, Enrollment, Grade
+from .models import ClassSession, Course, Enrollment, Grade
 
 
 class GradeTests(BaseTestCase):
@@ -75,6 +77,77 @@ class GradeTests(BaseTestCase):
         self.assertContains(response, '&mdash;')
 
 
+class TimetableTests(BaseTestCase):
+    """US03 - view timetable (TC04)."""
+
+    @classmethod
+    def setUpTestData(cls):
+        super().setUpTestData()
+        cls.url = reverse('timetable')
+        cls.course = Course.objects.create(name='Databases', lecturer=cls.lecturer)
+        Enrollment.objects.create(course=cls.course, student=cls.student)
+
+    @staticmethod
+    def add_class(course, day, room):
+        return ClassSession.objects.create(
+            course=course, date=day, start_time=time(9, 15), end_time=time(10, 45), room=room)
+
+    def rooms(self, **query):
+        return [s.room for s in self.client.get(self.url, query).context['sessions']]
+
+    def test_current_week_is_shown_with_all_details(self):
+        today = timezone.localdate()
+        self.add_class(self.course, today, 'B-12')
+        self.add_class(self.course, today + timedelta(days=7), 'Next')
+        self.log_in('ana')
+        response = self.client.get(self.url)
+        for text in ['Databases', 'B-12', '09:15 - 10:45', today.strftime('%A'), 'nowak']:
+            self.assertContains(response, text)
+        self.assertNotContains(response, 'Next</td>')
+
+    def test_week_runs_from_monday_to_sunday(self):
+        for day, room in [(3, 'before'), (4, 'monday'), (10, 'sunday'), (11, 'after')]:
+            self.add_class(self.course, date(2027, 1, day), room)
+        self.log_in('ana')
+        self.assertEqual(self.rooms(week='2027-01-07'), ['monday', 'sunday'])
+        self.assertEqual(self.rooms(week='2027-01-11'), ['after'])
+
+    def test_next_week_link(self):
+        self.log_in('ana')
+        self.assertContains(self.client.get(self.url, {'week': '2026-12-30'}),
+                            'href="?week=2027-01-04"')
+
+    def test_wrong_week_value_shows_current_week(self):
+        self.add_class(self.course, timezone.localdate(), 'now')
+        self.log_in('ana')
+        for value in ['abc', '', '2027-02-30', '9999-12-31', '0001-01-01']:
+            with self.subTest(value):
+                self.assertEqual(self.rooms(week=value), ['now'])
+
+    def test_other_courses_are_hidden(self):
+        other = Course.objects.create(name='Statistics', lecturer=self.lecturer)
+        self.add_class(other, timezone.localdate(), 'A-204')
+        self.log_in('ana')
+        self.assertContains(self.client.get(self.url), 'No classes this week.')
+
+    def test_only_students_open_it(self):
+        self.log_in('nowak')
+        self.assertEqual(self.client.get(self.url).status_code, 403)
+
+    def test_admin_cannot_save_class_that_ends_before_it_starts(self):
+        self.log_in('boss')
+        data = {'name': 'Databases', 'ects': 5, 'capacity': 30, 'lecturer': self.lecturer.pk,
+                'enrollments-TOTAL_FORMS': 0, 'enrollments-INITIAL_FORMS': 0,
+                'sessions-TOTAL_FORMS': 1, 'sessions-INITIAL_FORMS': 0,
+                'sessions-0-course': self.course.pk, 'sessions-0-date': '2027-01-04',
+                'sessions-0-start_time': '10:00', 'sessions-0-end_time': '09:00',
+                'sessions-0-room': 'B-12'}
+        url = reverse('admin:courses_course_change', args=[self.course.pk])
+        self.assertContains(self.client.post(url, data), 'must be later than the start time')
+        self.client.post(url, {**data, 'sessions-0-end_time': '11:00'})
+        self.assertEqual(ClassSession.objects.count(), 1)
+
+
 class SeedDemoTests(BaseTestCase):
     @override_settings(DEBUG=True)
     def test_seed_can_be_repeated_and_resets_grades(self):
@@ -82,5 +155,5 @@ class SeedDemoTests(BaseTestCase):
         call_command('seed_demo', verbosity=0)
         Grade.objects.all().delete()
         call_command('seed_demo', verbosity=0)
-        self.assertEqual((User.objects.count(), Course.objects.count(), Grade.objects.count()),
-                         (5, 3, 2))
+        self.assertEqual((User.objects.count(), Course.objects.count(), Grade.objects.count(),
+                          ClassSession.objects.count()), (5, 3, 2, 32))

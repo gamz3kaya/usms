@@ -9,6 +9,7 @@ Every new idea or requirement change starts here (spec-first loop):
 | [CP-001](CP-001-mvp-scope.md) | Initial specification and MVP scope | Archived |
 | [CP-002](CP-002-login-and-admin.md) | Login, roles and administration | Verify |
 | [CP-003](CP-003-grades.md) | Enter and view grades | Verify |
+| [CP-004](CP-004-timetable.md) | Weekly timetable | Verify |
 
 ## Template
 

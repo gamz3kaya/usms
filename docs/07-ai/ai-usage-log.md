@@ -30,6 +30,7 @@ Status: ☐ waiting for my review · ✔ reviewed and accepted / changed by me
 | 8 | 2026-12-07 | Claude | Vision: problem statement | AI added an "Erasmus students cannot find information" problem and persona | Extra problem row and Erasmus persona | Removed by my decision; the Erasmus persona was changed to a first-year student | ✔ |
 | 9 | 2026-12-15 | Claude | Sprint 1 code (PB04-PB06) | Build login, roles and the admin part in Django | Application code, 14 tests and the CI workflow, all written by AI | I tried the running site and confirmed that it works. Code review: | ☐ |
 | 10 | 2026-12-16 | Claude | Grades (PB07, PB08) | Build grade entry for lecturers and the grade view for students | Application code and 8 tests, all written by AI | I asked for this step. Code review: | ☐ |
+| 11 | 2026-12-16 | Claude | Timetable (PB09, PB10) | Build the weekly timetable for students | Application code and 7 tests, all written by AI | I asked for this step. Code review: | ☐ |
 
 When I review an item, I write in the last-but-one column **what I changed and why** (or why
 I kept it), and change ☐ to ✔.

@@ -1,11 +1,13 @@
+from datetime import time, timedelta
 from decimal import Decimal
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.utils import timezone
 
 from accounts.models import User
-from courses.models import Course, Enrollment, Grade
+from courses.models import ClassSession, Course, Enrollment, Grade
 
 # Invented people, for the local demo only.
 DEMO_PASSWORD = 'usms-demo-2026'
@@ -22,6 +24,14 @@ COURSES = [
     ('Statistics', 3, 'wozniak', ['piotr']),
 ]
 GRADES = {('Web Development', 'ana'): Decimal('4.5'), ('Statistics', 'piotr'): Decimal('3.5')}
+# Course, weekday (0 = Monday), start, end, room
+CLASSES = [
+    ('Databases', 0, time(9, 15), time(10, 45), 'B-12'),
+    ('Databases', 2, time(11, 0), time(12, 30), 'Lab 3'),
+    ('Web Development', 3, time(13, 15), time(14, 45), 'Lab 1'),
+    ('Statistics', 1, time(9, 15), time(10, 45), 'A-204'),
+]
+WEEKS = 8  # the timetable starts in the week in which the command is run
 
 
 class Command(BaseCommand):
@@ -49,4 +59,13 @@ class Command(BaseCommand):
                 Grade.objects.filter(enrollment=enrollment).delete()
                 if (name, student) in GRADES:
                     Grade.objects.create(enrollment=enrollment, value=GRADES[name, student])
+        today = timezone.localdate()
+        monday = today - timedelta(days=today.weekday())
+        ClassSession.objects.filter(course__name__in=[c[0] for c in COURSES]).delete()
+        for name, weekday, start, end, room in CLASSES:
+            course = Course.objects.get(name=name)
+            ClassSession.objects.bulk_create(
+                ClassSession(course=course, date=monday + timedelta(days=weekday, weeks=week),
+                             start_time=start, end_time=end, room=room)
+                for week in range(WEEKS))
         self.stdout.write(self.style.SUCCESS('Demo data ready.'))

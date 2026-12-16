@@ -55,3 +55,25 @@ class Grade(models.Model):
 
     def __str__(self):
         return f'{self.enrollment}: {self.value}'
+
+
+class ClassSession(models.Model):
+    """One class meeting; the timetable is built from these."""
+
+    course = models.ForeignKey(Course, on_delete=models.CASCADE, related_name='sessions')
+    date = models.DateField()
+    start_time = models.TimeField()
+    end_time = models.TimeField()
+    room = models.CharField(max_length=30)
+
+    class Meta:
+        ordering = ['date', 'start_time']
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(end_time__gt=models.F('start_time')),
+                name='session_ends_after_start',
+                violation_error_message='The end time must be later than the start time.'),
+        ]
+
+    def __str__(self):
+        return f'{self.course} {self.date} {self.start_time:%H:%M}'

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Timetable - USMS{% endblock %}
+{% block content %}
+<h1>Timetable</h1>
+<p class="week">
+  <a href="?week={{ previous_week|date:'Y-m-d' }}">Previous week</a>
+  <strong>{{ monday|date:"j M" }} - {{ sunday|date:"j M Y" }}</strong>
+  <a href="?week={{ next_week|date:'Y-m-d' }}">Next week</a>
+  {% if not is_current_week %}<a href="{% url 'timetable' %}">This week</a>{% endif %}
+</p>
+{% if sessions %}
+<table>
+  <thead><tr><th>Day</th><th>Time</th><th>Course</th><th>Room</th><th>Lecturer</th></tr></thead>
+  <tbody>
+  {% for session in sessions %}
+    <tr>
+      <td>{{ session.date|date:"l, j M" }}</td>
+      <td>{{ session.start_time|date:"H:i" }} - {{ session.end_time|date:"H:i" }}</td>
+      <td>{{ session.course.name }}</td>
+      <td>{{ session.room }}</td>
+      <td>{{ session.course.lecturer }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No classes this week.</p>
+{% endif %}
+{% endblock %}

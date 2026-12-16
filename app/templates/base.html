@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}USMS{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'usms.css' %}?v=2">
+  <link rel="stylesheet" href="{% static 'usms.css' %}?v=3">
 </head>
 <body>
   <header>
@@ -21,6 +21,7 @@
   <nav>
     <a href="{% url 'student_dashboard' %}">My courses</a>
     <a href="{% url 'my_grades' %}">My grades</a>
+    <a href="{% url 'timetable' %}">Timetable</a>
   </nav>
   {% endif %}
   <main>

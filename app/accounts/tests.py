@@ -102,7 +102,8 @@ class ManageCoursesTests(BaseTestCase):
 
     def course_data(self, **changes):
         return {'name': 'Databases', 'ects': 5, 'capacity': 30, 'lecturer': self.lecturer.pk,
-                'enrollments-TOTAL_FORMS': 0, 'enrollments-INITIAL_FORMS': 0, **changes}
+                'enrollments-TOTAL_FORMS': 0, 'enrollments-INITIAL_FORMS': 0,
+                'sessions-TOTAL_FORMS': 0, 'sessions-INITIAL_FORMS': 0, **changes}
 
     def test_admin_creates_course(self):
         self.log_in('boss')

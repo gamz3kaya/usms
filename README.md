@@ -35,7 +35,7 @@ HTML / CSS / JavaScript · Python (Django) · MySQL — see
 ## How to run
 
 The prototype has login, role-based start pages, administration of users and courses, and
-grades (the lecturer enters them, the student sees them). It needs Python 3.12 or newer. In PowerShell, from the repository folder:
+grades (the lecturer enters them, the student sees them) and a weekly timetable. It needs Python 3.12 or newer. In PowerShell, from the repository folder:
 
 ```powershell
 python -m venv .venv
