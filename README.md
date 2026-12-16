@@ -34,8 +34,8 @@ HTML / CSS / JavaScript · Python (Django) · MySQL — see
 
 ## How to run
 
-The prototype (Sprint 1) has login, role-based start pages and administration of users and
-courses. It needs Python 3.12 or newer. In PowerShell, from the repository folder:
+The prototype has login, role-based start pages, administration of users and courses, and
+grades (the lecturer enters them, the student sees them). It needs Python 3.12 or newer. In PowerShell, from the repository folder:
 
 ```powershell
 python -m venv .venv
@@ -47,5 +47,6 @@ python -m venv .venv
 
 Open <http://localhost:8000>. The demo users (`ana`, `nowak`, `admin`) and their password are
 in `app/courses/management/commands/seed_demo.py`. They are invented and for local use only.
+Running `seed_demo` again resets the demo data.
 
 Run the tests: `.venv\Scripts\python app\manage.py test app`

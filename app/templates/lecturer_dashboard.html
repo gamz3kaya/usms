@@ -2,12 +2,13 @@
 {% block title %}Courses I teach - USMS{% endblock %}
 {% block content %}
 <h1>Courses I teach</h1>
+<p>Open a course to enter grades.</p>
 {% if courses %}
 <table>
   <thead><tr><th>Course</th><th>Students</th><th>ECTS</th></tr></thead>
   <tbody>
   {% for course in courses %}
-    <tr><td>{{ course.name }}</td><td>{{ course.student_count }}</td><td>{{ course.ects }}</td></tr>
+    <tr><td><a href="{% url 'course_grades' course.pk %}">{{ course.name }}</a></td><td>{{ course.student_count }}</td><td>{{ course.ects }}</td></tr>
   {% endfor %}
   </tbody>
 </table>

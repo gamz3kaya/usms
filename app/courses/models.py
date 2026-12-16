@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from django.conf import settings
 from django.db import models
 
@@ -31,3 +33,25 @@ class Enrollment(models.Model):
 
     def __str__(self):
         return f'{self.student} - {self.course}'
+
+
+class Grade(models.Model):
+    """Final grade of one student in one course. It needs an enrolment (BR-02)."""
+
+    SCALE = [Decimal(v) for v in ('2.0', '3.0', '3.5', '4.0', '4.5', '5.0')]  # BR-01
+
+    enrollment = models.OneToOneField(Enrollment, on_delete=models.PROTECT, related_name='grade')
+    value = models.DecimalField(max_digits=2, decimal_places=1)
+    graded_at = models.DateField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(value__in=[
+                    Decimal('2.0'), Decimal('3.0'), Decimal('3.5'),
+                    Decimal('4.0'), Decimal('4.5'), Decimal('5.0')]),
+                name='grade_on_polish_scale'),
+        ]
+
+    def __str__(self):
+        return f'{self.enrollment}: {self.value}'

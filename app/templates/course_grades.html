@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Grades: {{ course.name }} - USMS{% endblock %}
+{% block content %}
+<p><a href="{% url 'lecturer_dashboard' %}">Back to my courses</a></p>
+<h1>Grades: {{ course.name }}</h1>
+{% if form.fields %}
+<form method="post">
+  {% csrf_token %}
+  <table>
+    <thead><tr><th>Student</th><th>Album number</th><th>Grade</th></tr></thead>
+    <tbody>
+    {% for enrollment, field in form.rows %}
+      <tr>
+        <td><label for="{{ field.id_for_label }}">{{ enrollment.student }}</label></td>
+        <td>{{ enrollment.student.album_number|default:"&mdash;" }}</td>
+        <td>{{ field }}{{ field.errors }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <button class="fit">Save grades</button>
+</form>
+{% else %}
+<p>No students are enrolled in this course yet.</p>
+{% endif %}
+{% endblock %}

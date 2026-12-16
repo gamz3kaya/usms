@@ -16,8 +16,8 @@ enter grades, see the timetable — in one web application.*
 | 4 | PB04 | Design login page and dashboards (wireframes) | Design | US01 | Must | 3 | S1 (review) |
 | 5 | PB05 | Implement user authentication and roles | Code | US01 | Must | 5 | S1 (review) |
 | 6 | PB06 | Admin: manage accounts and courses (Django admin) | Code | US07, US08 | Must | 3 | S1 (review) |
-| 7 | PB07 | Student dashboard: grades view | Code | US02 | Must | 3 | S2 |
-| 8 | PB08 | Lecturer: enter grades | Code | US05 | Must | 5 | S2 |
+| 7 | PB07 | Student dashboard: grades view | Code | US02 | Must | 3 | S2 (review) |
+| 8 | PB08 | Lecturer: enter grades | Code | US05 | Must | 5 | S2 (review) |
 | 9 | PB09 | Student timetable view | Code | US03 | Must | 5 | S2 |
 | 10 | PB10 | Automated tests for MVP stories | Test | US01–US08 | Must | 3 | S2 |
 | 11 | PB11 | Attendance recording | Code | US06 | Should | 5 | S3 |

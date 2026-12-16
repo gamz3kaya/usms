@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}My grades - USMS{% endblock %}
+{% block content %}
+<h1>My grades</h1>
+{% if enrollments %}
+<table>
+  <thead><tr><th>Course</th><th>Grade</th><th>Date</th><th>Lecturer</th></tr></thead>
+  <tbody>
+  {% for enrollment in enrollments %}
+    <tr>
+      <td>{{ enrollment.course.name }}</td>
+      <td>{{ enrollment.grade.value|default:"&mdash;" }}</td>
+      <td>{{ enrollment.grade.graded_at|date:"j M Y"|default:"&mdash;" }}</td>
+      <td>{{ enrollment.course.lecturer }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>You are not enrolled in any course yet.</p>
+{% endif %}
+{% endblock %}

@@ -28,7 +28,8 @@ Status: ☐ waiting for my review · ✔ reviewed and accepted / changed by me
 | 6 | 2026-12-07 | Claude | Planning artifacts | Draft backlog, sprint plan, risks, board policy | First versions | I checked the sprint calendar (14 Dec – 24 Jan, 4–5 h/week) against my plans: kept. I decided to build the optional Django demo, so code items PB05–PB12 stay in the plan | ✔ |
 | 7 | 2026-12-07 | Claude | Worksheet 01–04 | Draft possible conclusions | Draft text and ratings | My overall opinion: AI changed these concepts a little; draft ratings 2, 2, 3, 2 kept. The text of the conclusions is still to be reviewed | ☐ |
 | 8 | 2026-12-07 | Claude | Vision: problem statement | AI added an "Erasmus students cannot find information" problem and persona | Extra problem row and Erasmus persona | Removed by my decision; the Erasmus persona was changed to a first-year student | ✔ |
-| 9 | 2026-12-15 | Claude | Sprint 1 code (PB04-PB06) | Build login, roles and the admin part in Django | Application code, 14 tests and the CI workflow, all written by AI | I asked to start the demo. Code review: | ☐ |
+| 9 | 2026-12-15 | Claude | Sprint 1 code (PB04-PB06) | Build login, roles and the admin part in Django | Application code, 14 tests and the CI workflow, all written by AI | I tried the running site and confirmed that it works. Code review: | ☐ |
+| 10 | 2026-12-16 | Claude | Grades (PB07, PB08) | Build grade entry for lecturers and the grade view for students | Application code and 8 tests, all written by AI | I asked for this step. Code review: | ☐ |
 
 When I review an item, I write in the last-but-one column **what I changed and why** (or why
 I kept it), and change ☐ to ✔.

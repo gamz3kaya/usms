@@ -4,6 +4,7 @@ from django.urls import path
 
 from accounts import views
 from accounts.forms import LoginForm
+from courses.views import course_grades, my_grades
 
 urlpatterns = [
     path('', views.home, name='home'),
@@ -11,6 +12,8 @@ urlpatterns = [
         authentication_form=LoginForm, redirect_authenticated_user=False), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('student/', views.student_dashboard, name='student_dashboard'),
+    path('student/grades/', my_grades, name='my_grades'),
     path('lecturer/', views.lecturer_dashboard, name='lecturer_dashboard'),
+    path('lecturer/courses/<int:course_id>/grades/', course_grades, name='course_grades'),
     path('admin/', admin.site.urls),
 ]

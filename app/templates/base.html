@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}USMS{% endblock %}</title>
-  <link rel="stylesheet" href="{% static 'usms.css' %}">
+  <link rel="stylesheet" href="{% static 'usms.css' %}?v=2">
 </head>
 <body>
   <header>
@@ -17,6 +17,14 @@
     </form>
     {% endif %}
   </header>
-  <main>{% block content %}{% endblock %}</main>
+  {% if user.role == 'student' %}
+  <nav>
+    <a href="{% url 'student_dashboard' %}">My courses</a>
+    <a href="{% url 'my_grades' %}">My grades</a>
+  </nav>
+  {% endif %}
+  <main>
+  {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}</main>
 </body>
 </html>
