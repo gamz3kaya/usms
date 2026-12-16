@@ -59,7 +59,8 @@ class GradeTests(BaseTestCase):
         Grade.objects.create(enrollment=self.other, value=Decimal('5.0'))
         self.log_in('nowak')
         self.client.post(self.url, {f'grade_{self.mine.pk}': '3.5'})
-        self.assertEqual(self.other.grade.value, Decimal('5.0'))
+        # Read from the database: self.other still remembers the grade created above.
+        self.assertEqual(Grade.objects.get(enrollment=self.other).value, Decimal('5.0'))
 
     def test_only_the_course_lecturer_can_open_or_save_grades(self):
         for username in ['wozniak', 'ana', 'boss']:

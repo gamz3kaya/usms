@@ -26,6 +26,38 @@
 | TC09 | US05 | Lecturer edits grades of another lecturer's course | HTTP 403 |
 | TC10 | US06 | Lecturer saves attendance for a session | Attendance list stored |
 
+## Do the tests really find mistakes?
+
+The code and the tests were both written by AI, so green tests alone prove little. On
+16 December five mistakes were put into a copy of the code on purpose:
+
+| Mistake | Found by the tests? |
+|---|---|
+| Any lecturer may edit any course | Yes |
+| A student sees the grades of everyone | Yes |
+| The role check is removed | Yes |
+| The timetable week is one day too long | Yes |
+| A student missing from the submitted page loses the grade | **No**, then repaired |
+
+The last test compared a value remembered in memory instead of reading the database, so it
+could never fail. After the repair it finds the mistake. The check was done by AI and can be
+repeated by changing one line and running the tests.
+
+## Engineering practices from Extreme Programming (concept 27)
+
+| Practice | Used? |
+|---|---|
+| Continuous integration | Yes, GitHub Actions |
+| Automated testing | Yes, 29 tests |
+| Small releases | Yes, one feature per change proposal |
+| Simple design | Yes, one user table and SQLite for the demo |
+| Test-driven development | No, tests were written together with the code |
+| Pair or mob programming | No, individual project |
+| On-site customer | No, the lecturer is reached by e-mail and in class |
+
+DevOps (concept 28): building and testing are automated. Deployment is not, because the demo
+runs only on a local computer.
+
 ## Traceability
 
 Every test case points to a user story, and every user story points to functional

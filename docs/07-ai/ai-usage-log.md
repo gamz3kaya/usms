@@ -26,11 +26,13 @@ Status: ☐ waiting for my review · ✔ reviewed and accepted / changed by me
 | 4 | 2026-12-07 | Claude | Specification and user stories | Draft FR/NFR and acceptance criteria from the lecturer's USMS description | Spec v0.1, 11 user stories | AI also suggested the Polish grading scale rule (BR-01). Review: | ☐ |
 | 5 | 2026-12-07 | Claude | Database review | Compare the lecturer's SQL with the user stories | Found that no table can store a timetable; proposed `ClassSessions` and `Announcements` | Review: | ☐ |
 | 6 | 2026-12-07 | Claude | Planning artifacts | Draft backlog, sprint plan, risks, board policy | First versions | I checked the sprint calendar (14 Dec – 24 Jan, 4–5 h/week) against my plans: kept. I decided to build the optional Django demo, so code items PB05–PB12 stay in the plan | ✔ |
-| 7 | 2026-12-07 | Claude | Worksheet 01–04 | Draft possible conclusions | Draft text and ratings | My overall opinion: AI changed these concepts a little; draft ratings 2, 2, 3, 2 kept. The text of the conclusions is still to be reviewed | ☐ |
+| 7 | 2026-12-07 | Claude | Worksheet 01–04 | Draft possible conclusions | Draft text and ratings | My overall opinion: AI changed these concepts a little; draft ratings 2, 2, 3, 2 kept. Replaced on 16 Dec by item 12 | ✔ |
 | 8 | 2026-12-07 | Claude | Vision: problem statement | AI added an "Erasmus students cannot find information" problem and persona | Extra problem row and Erasmus persona | Removed by my decision; the Erasmus persona was changed to a first-year student | ✔ |
 | 9 | 2026-12-15 | Claude | Sprint 1 code (PB04-PB06) | Build login, roles and the admin part in Django | Application code, 14 tests and the CI workflow, all written by AI | I tried the running site and confirmed that it works. Code review: | ☐ |
 | 10 | 2026-12-16 | Claude | Grades (PB07, PB08) | Build grade entry for lecturers and the grade view for students | Application code and 8 tests, all written by AI | I asked for this step. Code review: | ☐ |
 | 11 | 2026-12-16 | Claude | Timetable (PB09, PB10) | Build the weekly timetable for students | Application code and 7 tests, all written by AI | I asked for this step. Code review: | ☐ |
+| 12 | 2026-12-16 | Claude | Worksheet, 32 concepts | Explain the concepts, ask for my opinion, write the conclusions | Concept map, ratings and conclusions; new pages on Scrum adaptation, delegation and capacity | I chose the rating and the reason for seven groups of concepts and stated my experience level. Review of the texts: | ☐ |
+| 13 | 2026-12-16 | Claude | Check of the tests | Break a copy of the code on purpose and see if the tests notice | 4 of 5 mistakes found; one blind test repaired | Review: | ☐ |
 
 When I review an item, I write in the last-but-one column **what I changed and why** (or why
 I kept it), and change ☐ to ✔.

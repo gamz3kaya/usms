@@ -7,9 +7,9 @@ separate, I change "hats" depending on the activity:
 
 | Role | Responsibility in USMS | When I wear this hat |
 |---|---|---|
-| **Product Owner** | Owns the vision and the Product Backlog, orders it by value, accepts stories | Monday: backlog refinement and priorities |
-| **Scrum Master** | Watches the process, WIP limit, risks and blockers; writes the retrospective | Sunday: weekly report and retro |
-| **Developers** (analyst, designer, developer, tester) | Write specs, design, code, test and document the increment | During the week |
+| **Product Owner** | Owns the vision and the Product Backlog, orders it by value, accepts stories | Choosing scope and priorities |
+| **Scrum Master** | Watches the process, WIP limit, risks and blockers; writes the retrospective | Weekly report and retrospective |
+| **Developers** (analyst, designer, developer, tester) | Write specs, design, code, test and document the increment | While building; AI does most of the drafting and coding |
 | **Client / stakeholder** | Dr. Imad Ireifidzh — gives feedback and accepts increments at consultations | Consultations, e-mail |
 
 **RACI for the main deliverables**
@@ -32,6 +32,19 @@ idea: one shared goal (the Product Goal), visible accountability (weekly reports
 client) and an explicit working agreement. The AI assistant helps like a team member for
 some tasks, but responsibility for every artifact stays with me
 (see [AI reflection](../07-ai/reflection.md)).
+
+## Competencies (concepts 17, 18, 20)
+
+| Area | My level before the project | How the gap is covered |
+|---|---|---|
+| Programming | Some, from university courses | - |
+| Django | New | AI writes the code and explains it |
+| Scrum and Kanban | New | Course lectures |
+
+This is not yet a **T-shape**: there is some breadth and no deep specialisation shown here.
+In the **Shu Ha Ri** model I am at **Shu**: I follow the rules of Scrum to learn them.
+AI can hide this, because the result looks more advanced than my own level. A real
+**cross-functional team** would have these skills among its people.
 
 ## Scaling note
 

@@ -68,7 +68,7 @@ USMS
   2. Use Django's built-in `User` model + a `role` field (student / lecturer / admin).
   3. Register Student, Lecturer and Course models in the Django admin.
   4. Write tests for the US01 acceptance criteria (correct / wrong password, 403 for wrong role).
-- **Events (solo version):** "Daily Scrum" = a 5-minute written note in the board issue;
+- **Events (solo version):** no Daily Scrum, because there is one person;
   Sprint Review = demo to the lecturer at the consultation; Retrospective = section in the
   weekly report.
 

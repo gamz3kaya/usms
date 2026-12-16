@@ -19,11 +19,15 @@
 - AI does not know my real situation (time, travel, skills). I had to confirm
   the calendar; the risk ratings are still an AI draft.
 
+- An AI-written test was blind: it passed even when the code was broken. It was found only
+  by breaking the code on purpose.
+
 ## Where human judgement was decisive
 
 - Choosing to work individually and documenting why.
 - Deciding to build the optional Django demo.
-- Giving my overall opinion on how much AI changed the agile concepts ("a little").
+- Rating how much AI changed the agile concepts: values and roles stay, speed changes, and
+  user stories changed the most.
 - Removing the Erasmus problem and persona that AI had added to the vision.
 
 ## Connection to the course

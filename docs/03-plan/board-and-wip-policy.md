@@ -1,7 +1,7 @@
 # Board and WIP Policy (Kanban)
 
 **Tool:** GitHub Projects (see [ADR-002](../02-specs/decisions/ADR-002-board-tool.md)).
-Every backlog item PBxx is one GitHub Issue.
+The GitHub board is still to be opened; until then the snapshots below are the board.
 
 ## Columns
 
