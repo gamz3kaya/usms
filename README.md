@@ -3,7 +3,7 @@
 **Course:** Team Project of IT System (lab) — Opole University of Technology
 **Lecturer:** Dr. Imad Ireifidzh
 **Author:** Gamze Kaya — individual project
-**Methodology:** Agile Scrum (solo adaptation) + Kanban board
+**Methodology:** Agile Scrum (solo adaptation) + [Kanban board](https://github.com/users/gamz3kaya/projects/1)
 **Semester:** Winter 2026/2027
 
 ## What is USMS?

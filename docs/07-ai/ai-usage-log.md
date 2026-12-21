@@ -33,6 +33,7 @@ Status: ☐ waiting for my review · ✔ reviewed and accepted / changed by me
 | 11 | 2026-12-16 | Claude | Timetable (PB09, PB10) | Build the weekly timetable for students | Application code and 7 tests, all written by AI | I asked for this step. Code review: | ☐ |
 | 12 | 2026-12-16 | Claude | Worksheet, 32 concepts | Explain the concepts, ask for my opinion, write the conclusions | Concept map, ratings and conclusions; new pages on Scrum adaptation, delegation and capacity | I chose the rating and the reason for seven groups of concepts and stated my experience level. Review of the texts: | ☐ |
 | 13 | 2026-12-16 | Claude | Check of the tests | Break a copy of the code on purpose and see if the tests notice | 4 of 5 mistakes found; one blind test repaired | Review: | ☐ |
+| 14 | 2026-12-21 | Claude | GitHub board | Create the board and one issue per backlog item in my account | Public board with 16 issues, WIP limits 2 | I signed in and approved the plan for the board before it was created. Review of the board: | ☐ |
 
 When I review an item, I write in the last-but-one column **what I changed and why** (or why
 I kept it), and change ☐ to ✔.

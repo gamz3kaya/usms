@@ -1,7 +1,9 @@
 # Board and WIP Policy (Kanban)
 
 **Tool:** GitHub Projects (see [ADR-002](../02-specs/decisions/ADR-002-board-tool.md)).
-The GitHub board is still to be opened; until then the snapshots below are the board.
+Live board: [USMS Board](https://github.com/users/gamz3kaya/projects/1), opened on 21 December 2026.
+Before that date the board was kept as the snapshots below. Every backlog item PBxx is one GitHub
+Issue. On GitHub the Review / Verify column is called "In review".
 
 ## Columns
 
@@ -44,3 +46,9 @@ Review is over its WIP limit of 2, because all six items wait for the lecturer's
 | Backlog | Ready | In progress | Review | Done |
 |---|---|---|---|---|
 | PB14-PB16 | PB11-PB13 | - | PB01-PB10 | - |
+
+## Since 2026-12-21
+
+The live board replaces the snapshots. Starting state: PB14-PB16 in Backlog, PB11-PB13 in Ready,
+PB01-PB10 in review. GitHub shows the review limit in red (10 of 2), because the finished work
+waits for review and for the lecturer's feedback.
